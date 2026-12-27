@@ -13,6 +13,7 @@ import { ResponsiveContainer } from "@/components/responsive-container"
 import { GradualBlurWrapper } from "@/components/gradual-blur-wrapper"
 import { BackgroundImage } from "@/components/background-image"
 import { InstagramCarousel } from "@/components/instagram-carousel"
+import { ElfsightWidget } from "@/components/elfsight-widget"
 import { editorialImages } from "@/lib/editorial-image-map"
 import { getPackageSections } from "@/lib/package-catalog"
 
@@ -720,7 +721,7 @@ Portfolio
           >
             <div className="w-full flex justify-center">
               {/* Elfsight Google Reviews Widget */}
-              <div className="elfsight-app-f87d232c-8173-4b1a-a1e4-a6cb527721a4" data-elfsight-app-lazy></div>
+              <ElfsightWidget appId="f87d232c-8173-4b1a-a1e4-a6cb527721a4" />
             </div>
           </GradualBlurWrapper>
         </ResponsiveContainer>

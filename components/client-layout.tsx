@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { PerformanceMonitor } from "@/components/performance-monitor"
 import { Analytics } from "@vercel/analytics/next"
 import { ElfsightChatbot } from "@/components/elfsight-chatbot"
-import Script from "next/script"
 import type React from "react"
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
@@ -44,12 +43,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       <PerformanceMonitor />
       {children}
       <Analytics />
-      {showChatbot && (
-        <>
-          <ElfsightChatbot />
-          <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
-        </>
-      )}
+      {showChatbot && <ElfsightChatbot />}
     </>
   )
 }
