@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { PerformanceMonitor } from "@/components/performance-monitor"
 import { Analytics } from "@vercel/analytics/next"
@@ -11,6 +11,13 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   // The Frame Collective landing page has its own visual identity and application CTAs.
   const showChatbot = pathname !== "/frame-collective"
+  // Analytics renders a Suspense boundary that reads search params, which produces
+  // empty SSR markers next to the dev scripts and breaks hydration. Mount it client-side.
+  const [analyticsReady, setAnalyticsReady] = useState(false)
+
+  useEffect(() => {
+    setAnalyticsReady(true)
+  }, [])
 
   useEffect(() => {
     // Add smooth scroll behavior
@@ -42,7 +49,7 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
     <>
       <PerformanceMonitor />
       {children}
-      <Analytics />
+      {analyticsReady && <Analytics />}
       {showChatbot && <ElfsightChatbot />}
     </>
   )
