@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
-import { UserRound, BriefcaseBusiness, Layers3, Mail, X, ShoppingBag, Menu } from "lucide-react"
+import { UserRound, BriefcaseBusiness, Layers3, Mail, X, ShoppingBag, Menu, Aperture } from "lucide-react"
 
 const workLinks = [
   { href: "/portfolio/sports", label: "Surf & Sports" },
@@ -19,6 +19,7 @@ const navigationItems = [
   { href: "#portfolio", label: "Portfolio", icon: BriefcaseBusiness },
   { href: "#packages", label: "Packages", icon: Layers3 },
   { href: "/shop", label: "Shop", icon: ShoppingBag },
+  { href: "/frame-collective", label: "Frame Collective", icon: Aperture },
   { href: "#about", label: "About", icon: UserRound },
   { href: "#contact", label: "Contact", icon: Mail },
 ]

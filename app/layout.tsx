@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { ClientLayout } from "@/components/client-layout"
-import Script from "next/script"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -76,9 +75,6 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} ${inter.className} antialiased`}>
         <ClientLayout>{children}</ClientLayout>
-
-        {/* Elfsight Platform Script */}
-        <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
       </body>
     </html>
   )

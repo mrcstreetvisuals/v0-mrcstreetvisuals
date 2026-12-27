@@ -240,6 +240,9 @@ export default function Portfolio() {
               <Link href="/shop" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
                 Shop
               </Link>
+              <Link href="/frame-collective" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
+                Frame Collective
+              </Link>
               <Link href="#about" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
                 About
               </Link>
