@@ -418,8 +418,8 @@ Portfolio
                     alt={photo.alt}
                     fill
                     className="object-cover transition duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-110"
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 34vw"
-                    priority={index < 4}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1280px) 50vw, 36vw"
+                    quality={74}
                   />
                   <figcaption className="editorial-photo-caption">{photo.category}</figcaption>
                 </div>
@@ -472,7 +472,7 @@ Portfolio
               <GradualBlurWrapper key={pkg.id} blurAmount={10} duration={700} delay={index * 80} animationType="blur-scale" threshold={0.1} triggerOnce={false} reverseOnExit={true}>
                 <article className="editorial-package-card group">
                   <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.04]">
-                    <Image src={pkg.image} alt={`${pkg.name} package`} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 100vw, 33vw" />
+                    <Image src={pkg.image} alt={`${pkg.name} package`} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={74} />
                     {pkg.popular && <span className="absolute left-4 top-4 bg-white text-black px-3 py-1 text-[10px] uppercase tracking-[0.18em]">Popular</span>}
                   </div>
                   <div className="pt-5">
@@ -510,7 +510,6 @@ Portfolio
           alt={editorialImages.about.alt}
           opacity={0.18}
           fadeInDuration={2000}
-          quality={85}
           objectPosition="center"
         />
         
@@ -538,6 +537,8 @@ Portfolio
                     alt="Photographer capturing landscape with camera"
                     fill
                     className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 488px"
+                    quality={76}
                     style={{
                       marginTop: "-2px",
                       marginRight: "-27px",
@@ -547,7 +548,6 @@ Portfolio
                       paddingLeft: "-134px",
                       paddingRight: "-52px",
                     }}
-                    priority
                   />
                 </div>
               </div>
@@ -893,7 +893,6 @@ Portfolio
                   width={32}
                   height={32}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-full logo-static transition-none"
-                  priority
                 />
                 <span className="text-base sm:text-lg font-semibold bg-gradient-to-r from-red-500 to-purple-400 bg-clip-text text-transparent mobile-text-adjust">
                   mrcstreetvisuals

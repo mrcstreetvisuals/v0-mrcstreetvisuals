@@ -176,6 +176,8 @@ export function ShopImageViewer({ products, initialIndex, onClose }: ShopImageVi
               width={1200}
               height={800}
               className="max-w-full max-h-[80vh] w-auto h-auto object-contain rounded-lg"
+              sizes="(max-width: 1280px) 95vw, 1200px"
+              quality={82}
               priority
               onLoad={handleImageLoad}
               onError={handleImageError}

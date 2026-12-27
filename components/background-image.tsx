@@ -24,7 +24,9 @@ export function BackgroundImage({
   priority = false,
   fadeInDuration = 1000,
   fadeOutDuration = 800,
-  quality = 85,
+  // These images sit behind a dark overlay at 15-20% opacity, so a lower
+  // AVIF/WebP quality is visually identical and much lighter.
+  quality = 60,
   objectPosition = "center",
 }: BackgroundImageProps) {
   const [isLoaded, setIsLoaded] = useState(false)
@@ -48,6 +50,7 @@ export function BackgroundImage({
         alt={alt}
         fill
         priority={priority}
+        loading={priority ? "eager" : "lazy"}
         quality={quality}
         className="object-cover"
         style={{
@@ -84,7 +87,7 @@ export function BackgroundSlider({
   fadeInDuration = 1500,
   fadeOutDuration = 1500,
   crossfadeDuration = 2000,
-  quality = 85,
+  quality = 60,
   objectPosition = "center",
 }: BackgroundSliderProps) {
   const [currentIndex, setCurrentIndex] = useState(0)

@@ -98,7 +98,10 @@ export default function ShopPage() {
             alt="Beach Mosaic - Aerial view of crowded beach life"
             fill
             className="object-cover"
+            sizes="100vw"
+            quality={72}
             priority
+            fetchPriority="high"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/30 to-black/70" />
         </div>

@@ -92,6 +92,8 @@ export default function FrameCollectivePage() {
               alt={collectiveImages.hero.alt}
               fill
               priority
+              fetchPriority="high"
+              quality={72}
               sizes="100vw"
             />
           </div>
@@ -363,6 +365,7 @@ export default function FrameCollectivePage() {
               alt={collectiveImages.applyBackdrop.alt}
               fill
               sizes="100vw"
+              quality={60}
             />
           </div>
 
