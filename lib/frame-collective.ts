@@ -37,8 +37,8 @@ export const collectiveImages = {
     alt: "Dusk waves rolling toward the shoreline",
   },
   ideaPortrait: {
-    src: "/images/portraits/elderly-man-bougainvillea.jpg",
-    alt: "Portrait of an elderly man framed by bougainvillea",
+    src: "/images/frame-collective/idea-skatepark-photographer.jpg",
+    alt: "A photographer in sunglasses holding a camera and lens at a graffiti-covered coastal skatepark",
   },
   ideaRest: {
     src: "/images/shop/surfer-contemplation-mist.jpg",
