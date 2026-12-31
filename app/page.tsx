@@ -368,6 +368,8 @@ export default function Portfolio() {
         </ResponsiveContainer>
       </section>
 
+      <FrameCollectivePromo />
+
       {/* Portfolio Albums Section */}
       <section id="portfolio" className="section-padding relative editorial-archive">
         <ResponsiveContainer maxWidth="full" className="content-spacing-lg relative z-10 editorial-portfolio-shell">
@@ -445,8 +447,6 @@ Portfolio
           )}
         </ResponsiveContainer>
       </section>
-
-      <FrameCollectivePromo />
 
       {/* Packages Section */}
       <section id="packages" className="section-padding relative overflow-hidden">
