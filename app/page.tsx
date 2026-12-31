@@ -417,7 +417,10 @@ Portfolio
 
           <div className="editorial-photo-grid">
             {visiblePortfolioPhotos.map((photo, index) => (
-              <figure key={`${photo.src}-${index}`} className={`editorial-photo editorial-photo-${index % 8} ${portfolioPhotoTweaks[photo.src] ?? ""} group`}>
+              <figure
+                key={`${photo.src}-${index}`}
+                className={`editorial-photo editorial-photo-${index % 8}${portfolioPhotoTweaks[photo.src] ? ` ${portfolioPhotoTweaks[photo.src]}` : ""} group`}
+              >
                 <div className="editorial-photo-frame">
                   <Image
                     src={photo.src}
