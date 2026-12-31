@@ -125,8 +125,8 @@ export function InstagramCarousel({
                 alt={currentPost.alt}
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-500"
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                priority={currentIndex === 0}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 92vw, 896px"
+                quality={74}
               />
             ) : (
               <div className="flex h-full flex-col justify-between bg-[linear-gradient(135deg,#211b2d,#090909_58%,#ef476f)] p-6 sm:p-10 text-white transition-transform duration-500 group-hover:scale-[1.02]">

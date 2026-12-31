@@ -6,7 +6,7 @@ export function getPackageSections() {
     {
       id: "wave-starter",
       name: "Wave Starter",
-      price: "30€",
+      price: "40€",
       duration: "30-45 min",
       icon: Camera,
       image: "/images/sports/female-surfer-golden-hour.jpg",
@@ -76,7 +76,7 @@ export function getPackageSections() {
     {
       id: "beach-portrait-mini",
       name: "Beach Portrait Mini",
-      price: "30€",
+      price: "40€",
       duration: "20 minutes",
       icon: Camera,
       image: "/images/portraits/woman-sunglasses-warm-light.jpg",
@@ -268,7 +268,7 @@ export function getPackageSections() {
       price: "80€",
       duration: "1 hour",
       icon: PartyPopper,
-      image: "/images/events/nightclub-red.jpg",
+      image: "/images/nightclub-red.jpg",
       features: [
         "1 hour coverage",
         "30 edited high-res photos",
@@ -396,7 +396,7 @@ export function getPackageSections() {
     { id: "combo", eyebrow: "Surf + Portrait", title: "The whole day", description: "Pair the energy of the ocean with portraits that carry the feeling home.", image: "/images/shop/sunset-couple-surfboards.jpg", packages: comboPackages },
     { id: "couple", eyebrow: "Couple", title: "Two people, one story", description: "Romantic sessions made for beaches, streets, golden hours, and everything between.", image: "/images/sunset-couple-silhouette.jpg", packages: couplePackages },
     { id: "real-estate", eyebrow: "Real Estate & Rentals", title: "Make space memorable", description: "Bright, honest property imagery that helps guests and buyers picture themselves there.", image: "/images/real-estate/rooftop-terrace-sunset-chairs.jpg", packages: realEstatePackages },
-    { id: "events", eyebrow: "Events", title: "Stay in the moment", description: "A focused visual record of the people, details, and energy that made your event matter.", image: "/images/events/nightclub-red.jpg", packages: eventPackages },
+    { id: "events", eyebrow: "Events", title: "Stay in the moment", description: "A focused visual record of the people, details, and energy that made your event matter.", image: "/images/nightclub-red.jpg", packages: eventPackages },
     { id: "product", eyebrow: "Product", title: "Objects with presence", description: "Clean, considered product photography for shops, launches, and social campaigns.", image: "/images/product-nafa-duo.jpg", packages: productPackages },
     { id: "content", eyebrow: "Regular Content", title: "Keep showing up", description: "Reliable monthly photography and short-form video for brands that need a consistent visual rhythm.", image: "/images/events/traditional-cultural-ensemble.jpg", packages: regularContentPackages },
     { id: "automotive", eyebrow: "Automotive", title: "Machines in motion", description: "Detail-led, cinematic coverage that turns your vehicle into a visual statement.", image: "/images/pink-car-automotive.jpg", packages: automotivePackages },

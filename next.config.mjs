@@ -3,25 +3,22 @@ const nextConfig = {
   // Enable React strict mode for better error handling
   reactStrictMode: true,
 
-  // Enable SWC minification for faster builds
-  swcMinify: true,
-
-  // Optimize images
+  // Image delivery: originals stay untouched on disk, Next serves AVIF/WebP at the
+  // width the browser actually needs (srcset) and caches the result for 30 days.
   images: {
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
+    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1440, 1920, 2560],
+    imageSizes: [32, 48, 64, 96, 128, 192, 256, 384, 512],
+    minimumCacheTTL: 2592000,
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '**',
+        hostname: 'hebbkx1anhila5yf.public.blob.vercel-storage.com',
       },
     ],
-    unoptimized: true,
   },
 
   // Compression
@@ -32,7 +29,6 @@ const nextConfig = {
     removeConsole: process.env.NODE_ENV === 'production',
   },
 
-  // Experimental features - REMOVED optimizeCss to fix critters error
   experimental: {
     optimizePackageImports: ['lucide-react', '@vercel/analytics'],
   },
@@ -84,9 +80,17 @@ const nextConfig = {
     return config
   },
 
-  // Headers for better caching
+  // Headers: baseline security hardening + long-lived caching for static media
   async headers() {
     return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+        ],
+      },
       {
         source: '/:all*(svg|jpg|jpeg|png|webp|avif|gif|ico)',
         headers: [
@@ -130,7 +134,7 @@ const nextConfig = {
   // Power optimizations
   poweredByHeader: false,
   generateEtags: true,
-  
+
   // Output configuration
   output: 'standalone',
 

@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { ClientLayout } from "@/components/client-layout"
-import Script from "next/script"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,6 +12,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://mrcstreetvisuals.com"),
   title: "mrcstreetvisuals - Professional Photography",
   description:
     "Professional photographer capturing life's dynamic moments - from events to portraits, automotive to sports photography.",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", type: "image/x-icon" },
     ],
     shortcut: "/favicon.ico",
-    apple: "/images/mrcstreetvisuals-logo.png",
+    apple: "/apple-touch-icon.png",
   },
   other: {
     "mobile-web-app-capable": "yes",
@@ -66,19 +66,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth bg-background">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://elfsightcdn.com" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://elfsightcdn.com" />
       </head>
       <body className={`${inter.variable} ${inter.className} antialiased`}>
         <ClientLayout>{children}</ClientLayout>
-
-        {/* Elfsight Platform Script */}
-        <Script src="https://elfsightcdn.com/platform.js" strategy="lazyOnload" async />
       </body>
     </html>
   )

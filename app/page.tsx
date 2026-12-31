@@ -13,8 +13,15 @@ import { ResponsiveContainer } from "@/components/responsive-container"
 import { GradualBlurWrapper } from "@/components/gradual-blur-wrapper"
 import { BackgroundImage } from "@/components/background-image"
 import { InstagramCarousel } from "@/components/instagram-carousel"
+import { ElfsightWidget } from "@/components/elfsight-widget"
+import { FrameCollectivePromo } from "@/components/frame-collective-promo"
 import { editorialImages } from "@/lib/editorial-image-map"
 import { getPackageSections } from "@/lib/package-catalog"
+
+const portfolioPhotoTweaks: Record<string, string> = {
+  "/images/portraits/stylized-portrait-sunglasses.jpg": "editorial-photo-tweak-a",
+  "/images/portraits/reading-portrait-bw.jpg": "editorial-photo-tweak-b",
+}
 
 export default function Portfolio() {
   const [currentBgIndex, setCurrentBgIndex] = useState(0)
@@ -240,6 +247,9 @@ export default function Portfolio() {
               <Link href="/shop" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
                 Shop
               </Link>
+              <Link href="/frame-collective" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
+                Frame Collective
+              </Link>
               <Link href="#about" className="hover:text-purple-400 transition-colors text-sm lg:text-base">
                 About
               </Link>
@@ -358,6 +368,9 @@ export default function Portfolio() {
         </ResponsiveContainer>
       </section>
 
+      {/* MRC Frame Collective Promo Section */}
+      <FrameCollectivePromo />
+
       {/* Portfolio Albums Section */}
       <section id="portfolio" className="section-padding relative editorial-archive">
         <ResponsiveContainer maxWidth="full" className="content-spacing-lg relative z-10 editorial-portfolio-shell">
@@ -408,15 +421,18 @@ Portfolio
 
           <div className="editorial-photo-grid">
             {visiblePortfolioPhotos.map((photo, index) => (
-              <figure key={`${photo.src}-${index}`} className={`editorial-photo editorial-photo-${index % 8} group`}>
+              <figure
+                key={`${photo.src}-${index}`}
+                className={`editorial-photo editorial-photo-${index % 8}${portfolioPhotoTweaks[photo.src] ? ` ${portfolioPhotoTweaks[photo.src]}` : ""} group`}
+              >
                 <div className="editorial-photo-frame">
                   <Image
                     src={photo.src}
                     alt={photo.alt}
                     fill
                     className="object-cover transition duration-700 ease-out group-hover:scale-[1.04] group-hover:brightness-110"
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 48vw, 34vw"
-                    priority={index < 4}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1280px) 50vw, 36vw"
+                    quality={74}
                   />
                   <figcaption className="editorial-photo-caption">{photo.category}</figcaption>
                 </div>
@@ -469,7 +485,7 @@ Portfolio
               <GradualBlurWrapper key={pkg.id} blurAmount={10} duration={700} delay={index * 80} animationType="blur-scale" threshold={0.1} triggerOnce={false} reverseOnExit={true}>
                 <article className="editorial-package-card group">
                   <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.04]">
-                    <Image src={pkg.image} alt={`${pkg.name} package`} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 100vw, 33vw" />
+                    <Image src={pkg.image} alt={`${pkg.name} package`} fill className="object-cover transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={74} />
                     {pkg.popular && <span className="absolute left-4 top-4 bg-white text-black px-3 py-1 text-[10px] uppercase tracking-[0.18em]">Popular</span>}
                   </div>
                   <div className="pt-5">
@@ -507,7 +523,6 @@ Portfolio
           alt={editorialImages.about.alt}
           opacity={0.18}
           fadeInDuration={2000}
-          quality={85}
           objectPosition="center"
         />
         
@@ -535,6 +550,8 @@ Portfolio
                     alt="Photographer capturing landscape with camera"
                     fill
                     className="object-cover object-center hover:scale-105 transition-transform duration-500"
+                    sizes="(max-width: 768px) 100vw, 488px"
+                    quality={76}
                     style={{
                       marginTop: "-2px",
                       marginRight: "-27px",
@@ -544,7 +561,6 @@ Portfolio
                       paddingLeft: "-134px",
                       paddingRight: "-52px",
                     }}
-                    priority
                   />
                 </div>
               </div>
@@ -717,7 +733,7 @@ Portfolio
           >
             <div className="w-full flex justify-center">
               {/* Elfsight Google Reviews Widget */}
-              <div className="elfsight-app-f87d232c-8173-4b1a-a1e4-a6cb527721a4" data-elfsight-app-lazy></div>
+              <ElfsightWidget appId="f87d232c-8173-4b1a-a1e4-a6cb527721a4" />
             </div>
           </GradualBlurWrapper>
         </ResponsiveContainer>
@@ -890,7 +906,6 @@ Portfolio
                   width={32}
                   height={32}
                   className="w-7 h-7 sm:w-8 sm:h-8 rounded-full logo-static transition-none"
-                  priority
                 />
                 <span className="text-base sm:text-lg font-semibold bg-gradient-to-r from-red-500 to-purple-400 bg-clip-text text-transparent mobile-text-adjust">
                   mrcstreetvisuals

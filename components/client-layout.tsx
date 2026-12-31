@@ -1,32 +1,24 @@
 "use client"
 
-import { useEffect, Suspense } from "react"
-import { usePathname, useSearchParams } from "next/navigation"
+import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { PerformanceMonitor } from "@/components/performance-monitor"
 import { Analytics } from "@vercel/analytics/next"
 import { ElfsightChatbot } from "@/components/elfsight-chatbot"
 import type React from "react"
 
-function AnalyticsTracker() {
+export function ClientLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const searchParams = useSearchParams()
+  // The Frame Collective landing page has its own visual identity and application CTAs.
+  const showChatbot = pathname !== "/frame-collective"
+  // Analytics renders a Suspense boundary that reads search params, which produces
+  // empty SSR markers next to the dev scripts and breaks hydration. Mount it client-side.
+  const [analyticsReady, setAnalyticsReady] = useState(false)
 
   useEffect(() => {
-    if (pathname) {
-      const url = `${pathname}${searchParams?.toString() ? `?${searchParams.toString()}` : ""}`
-      // Track page view
-      if (typeof window !== "undefined" && (window as any).gtag) {
-        ;(window as any).gtag("config", "G-XXXXXXXXXX", {
-          page_path: url,
-        })
-      }
-    }
-  }, [pathname, searchParams])
+    setAnalyticsReady(true)
+  }, [])
 
-  return null
-}
-
-export function ClientLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     // Add smooth scroll behavior
     document.documentElement.style.scrollBehavior = "smooth"
@@ -55,13 +47,10 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <Suspense fallback={<div>Loading...</div>}>
-        <PerformanceMonitor />
-        <AnalyticsTracker />
-        {children}
-      </Suspense>
-      <Analytics />
-      <ElfsightChatbot />
+      <PerformanceMonitor />
+      {children}
+      {analyticsReady && <Analytics />}
+      {showChatbot && <ElfsightChatbot />}
     </>
   )
 }

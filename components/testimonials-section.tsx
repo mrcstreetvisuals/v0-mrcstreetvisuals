@@ -1,18 +1,11 @@
 "use client"
 
-import { useEffect } from "react"
 import { GradualBlurWrapper } from "@/components/gradual-blur-wrapper"
 import { ResponsiveContainer } from "@/components/responsive-container"
 import { BackgroundImage } from "@/components/background-image"
+import { ElfsightWidget } from "@/components/elfsight-widget"
 
 export function TestimonialsSection() {
-  useEffect(() => {
-    // Ensure Elfsight widget loads properly
-    if (typeof window !== "undefined" && (window as any).ElfSightWidget) {
-      ;(window as any).ElfSightWidget.init()
-    }
-  }, [])
-
   return (
     <section className="relative py-16 sm:py-20 md:py-24 overflow-hidden">
       <BackgroundImage
@@ -65,7 +58,7 @@ export function TestimonialsSection() {
         >
           <div className="w-full flex justify-center">
             {/* Elfsight Google Reviews Widget */}
-            <div className="elfsight-app-f87d232c-8173-4b1a-a1e4-a6cb527721a4" data-elfsight-app-lazy></div>
+            <ElfsightWidget appId="f87d232c-8173-4b1a-a1e4-a6cb527721a4" />
           </div>
         </GradualBlurWrapper>
       </ResponsiveContainer>

@@ -43,13 +43,11 @@ export function ProductCard({ product, onViewFullscreen }: ProductCardProps) {
   )
 
   const handleImageError = () => {
-    console.log("Product image error:", product.image)
     setImageError(true)
     setImageLoaded(true)
   }
 
   const handleImageLoad = () => {
-    console.log("Product image loaded:", product.image)
     setImageLoaded(true)
     setImageError(false)
   }
@@ -90,6 +88,7 @@ export function ProductCard({ product, onViewFullscreen }: ProductCardProps) {
                 imageLoaded ? "opacity-100" : "opacity-0"
               } ${!imageError ? "group-hover/image:scale-110" : ""}`}
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+              quality={76}
               onError={handleImageError}
               onLoad={handleImageLoad}
               priority={false}
