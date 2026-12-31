@@ -466,6 +466,11 @@ body:has(.mfc-page) iframe[src*="elfsight"] {
   font-size: clamp(1rem, 1.2vw, 1.15rem);
 }
 
+#idea .mfc-lead {
+  font-size: 1.25rem;
+  text-align: left;
+}
+
 /* Media frames */
 
 .mfc-frame {

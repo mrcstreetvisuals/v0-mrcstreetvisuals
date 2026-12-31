@@ -175,7 +175,7 @@ export default function FrameCollectivePage() {
                   <span className="mfc-h2-soft">What about in front of it?</span>
                 </>
               }
-              lead="The people who make the photographs deserve to be in a few. Six photographers, six perspectives, and one shared rule: everyone shoots, everyone is shot."
+              lead="The people who make the photographs deserve to be in a them also. Six photographers, six perspectives, and one shared rule: everyone shoots, everyone is shot."
             />
 
             <div className="mfc-collage">
