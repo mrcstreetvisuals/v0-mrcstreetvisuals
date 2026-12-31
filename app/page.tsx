@@ -368,6 +368,7 @@ export default function Portfolio() {
         </ResponsiveContainer>
       </section>
 
+      {/* MRC Frame Collective Promo Section */}
       <FrameCollectivePromo />
 
       {/* Portfolio Albums Section */}
