@@ -14,6 +14,7 @@ import { GradualBlurWrapper } from "@/components/gradual-blur-wrapper"
 import { BackgroundImage } from "@/components/background-image"
 import { InstagramCarousel } from "@/components/instagram-carousel"
 import { ElfsightWidget } from "@/components/elfsight-widget"
+import { FrameCollectivePromo } from "@/components/frame-collective-promo"
 import { editorialImages } from "@/lib/editorial-image-map"
 import { getPackageSections } from "@/lib/package-catalog"
 
@@ -444,6 +445,8 @@ Portfolio
           )}
         </ResponsiveContainer>
       </section>
+
+      <FrameCollectivePromo />
 
       {/* Packages Section */}
       <section id="packages" className="section-padding relative overflow-hidden">
