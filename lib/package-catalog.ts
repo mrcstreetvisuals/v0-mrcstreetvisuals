@@ -6,7 +6,7 @@ export function getPackageSections() {
     {
       id: "wave-starter",
       name: "Wave Starter",
-      price: "30€",
+      price: "40€",
       duration: "30-45 min",
       icon: Camera,
       image: "/images/sports/female-surfer-golden-hour.jpg",
@@ -76,7 +76,7 @@ export function getPackageSections() {
     {
       id: "beach-portrait-mini",
       name: "Beach Portrait Mini",
-      price: "30€",
+      price: "40€",
       duration: "20 minutes",
       icon: Camera,
       image: "/images/portraits/woman-sunglasses-warm-light.jpg",

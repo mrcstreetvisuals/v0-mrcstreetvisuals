@@ -17,6 +17,11 @@ import { ElfsightWidget } from "@/components/elfsight-widget"
 import { editorialImages } from "@/lib/editorial-image-map"
 import { getPackageSections } from "@/lib/package-catalog"
 
+const portfolioPhotoTweaks: Record<string, string> = {
+  "/images/portraits/stylized-portrait-sunglasses.jpg": "editorial-photo-tweak-a",
+  "/images/portraits/reading-portrait-bw.jpg": "editorial-photo-tweak-b",
+}
+
 export default function Portfolio() {
   const [currentBgIndex, setCurrentBgIndex] = useState(0)
   const [activePortfolioCategory, setActivePortfolioCategory] = useState("All")
@@ -412,7 +417,7 @@ Portfolio
 
           <div className="editorial-photo-grid">
             {visiblePortfolioPhotos.map((photo, index) => (
-              <figure key={`${photo.src}-${index}`} className={`editorial-photo editorial-photo-${index % 8} group`}>
+              <figure key={`${photo.src}-${index}`} className={`editorial-photo editorial-photo-${index % 8} ${portfolioPhotoTweaks[photo.src] ?? ""} group`}>
                 <div className="editorial-photo-frame">
                   <Image
                     src={photo.src}
